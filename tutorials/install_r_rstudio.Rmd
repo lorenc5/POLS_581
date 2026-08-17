@@ -1,0 +1,171 @@
+---
+title: "Installing R and RStudio"
+subtitle: "POLS 581 — Fall 2026"
+author: "Loren Collingwood"
+date: "August 2026"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    toc_depth: 2
+    theme: flatly
+    highlight: tango
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+```
+
+# Overview
+
+This tutorial walks you through installing **R** (the programming language) and **RStudio** (the integrated development environment, or IDE, that makes working with R much easier). You need to install R first, then RStudio.
+
+Both are free and available for Windows and Mac.
+
+---
+
+# Step 1: Install R
+
+R is the underlying statistical computing language. You must install it before installing RStudio.
+
+## Windows
+
+1. Go to the CRAN (Comprehensive R Archive Network) download page: <https://cran.r-project.org/>
+2. Click **"Download R for Windows"**.
+3. Click **"base"**.
+4. Click the link at the top that says **"Download R-4.x.x for Windows"** (the version number will reflect the latest release).
+5. Open the downloaded `.exe` file.
+6. Follow the installation wizard:
+    - Accept the default settings at each step.
+    - Click **Next** through each screen, then **Finish**.
+
+## Mac
+
+1. Go to: <https://cran.r-project.org/>
+2. Click **"Download R for macOS"**.
+3. Under "Latest release," download the `.pkg` file appropriate for your Mac:
+    - **Apple Silicon (M1/M2/M3/M4):** Download the `arm64` version.
+    - **Older Intel Macs:** Download the `x86_64` version.
+    - If you are unsure which Mac you have, click the Apple menu () in the top-left corner, select **About This Mac**, and check whether it says "Apple M..." (Apple Silicon) or "Intel" under Chip/Processor.
+4. Open the downloaded `.pkg` file.
+5. Follow the installer prompts and accept the defaults.
+
+### How do I know it worked?
+
+You can verify the installation by opening a terminal (Command Prompt on Windows, Terminal on Mac) and typing:
+
+```
+R --version
+```
+
+You should see output indicating the R version number. You do not need to use R from the terminal going forward --- RStudio provides a much friendlier interface.
+
+---
+
+# Step 2: Install RStudio
+
+RStudio is the application you will use day-to-day to write and run R code. It provides a script editor, console, file browser, plot viewer, and help pane all in one window.
+
+## Windows
+
+1. Go to the Posit (formerly RStudio) download page: <https://posit.co/download/rstudio-desktop/>
+2. The page should detect your operating system. Click **"Download RStudio Desktop for Windows"**.
+    - If it does not auto-detect, scroll down to the list of installers and select the Windows `.exe` file.
+3. Open the downloaded `.exe` file.
+4. Follow the installation wizard with default settings.
+
+## Mac
+
+1. Go to: <https://posit.co/download/rstudio-desktop/>
+2. Click **"Download RStudio Desktop for macOS"**.
+    - If it does not auto-detect, scroll down and select the macOS `.dmg` file.
+3. Open the downloaded `.dmg` file.
+4. Drag the **RStudio** icon into your **Applications** folder.
+
+---
+
+# Step 3: Open RStudio
+
+1. Launch **RStudio** (not R) from your Applications folder or Start Menu.
+2. You should see four panes:
+
+| Pane | Purpose |
+|------|---------|
+| **Source** (top-left) | Where you write and edit R scripts |
+| **Console** (bottom-left) | Where R commands are executed |
+| **Environment** (top-right) | Shows objects/data currently in memory |
+| **Files/Plots/Help** (bottom-right) | File browser, plot output, and documentation |
+
+3. In the **Console** pane, type the following and press Enter:
+
+```r
+print("Hello, POLS 581!")
+```
+
+If you see `[1] "Hello, POLS 581!"` printed below, everything is working.
+
+---
+
+# Step 4: Install Key Packages
+
+Packages extend R's functionality. For this course, you will need several packages. In the RStudio **Console**, copy and paste the following command and press Enter:
+
+```r
+install.packages(c("tidyverse", "readxl", "haven", "knitr", "rmarkdown"))
+```
+
+This will download and install:
+
+| Package | Purpose |
+|---------|---------|
+| `tidyverse` | Data manipulation and visualization (includes `ggplot2`, `dplyr`, `readr`, etc.) |
+| `readxl` | Reading Excel files (.xlsx) |
+| `haven` | Reading Stata (.dta) and SPSS (.sav) files |
+| `knitr` | Generating reports from R Markdown |
+| `rmarkdown` | Authoring R Markdown documents |
+
+The installation may take a few minutes. You will see red text scrolling in the Console --- this is normal. Wait until you see the `>` prompt return before proceeding.
+
+To verify, type:
+
+```r
+library(tidyverse)
+```
+
+If you see a startup message listing attached packages (and possibly some conflict warnings), the installation was successful.
+
+---
+
+# Troubleshooting
+
+## "R is not recognized" or RStudio cannot find R
+
+- Make sure you installed **R first**, then RStudio.
+- Try restarting your computer after installing R.
+- On Windows, reinstall R and ensure the installer adds R to your system PATH.
+
+## Mac: "cannot be opened because the developer cannot be verified"
+
+- Go to **System Settings > Privacy & Security**.
+- Scroll down and click **"Open Anyway"** next to the blocked application.
+
+## Package installation errors
+
+- Make sure you are connected to the internet.
+- On Mac, you may be prompted to install **Xcode Command Line Tools**. Click **Install** when prompted.
+- On Windows, if you see errors about "Rtools," download and install Rtools from: <https://cran.r-project.org/bin/windows/Rtools/>
+
+## Still stuck?
+
+Bring your laptop to office hours and we will get it sorted out.
+
+---
+
+# Summary
+
+| Step | Action | Link |
+|------|--------|------|
+| 1 | Install R | <https://cran.r-project.org/> |
+| 2 | Install RStudio | <https://posit.co/download/rstudio-desktop/> |
+| 3 | Open RStudio and test | Type `print("Hello, POLS 581!")` in Console |
+| 4 | Install packages | `install.packages(c("tidyverse", "readxl", "haven", "knitr", "rmarkdown"))` |
