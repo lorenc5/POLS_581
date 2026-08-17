@@ -1,0 +1,249 @@
+---
+title: "Setting Up a GitHub Account"
+subtitle: "POLS 581 — Fall 2026"
+author: "Loren Collingwood"
+date: "August 2026"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    toc_depth: 2
+    theme: flatly
+    highlight: tango
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+```
+
+# Overview
+
+In this course we use **GitHub** to share code, submit assignments, and collaborate. GitHub is a web-based platform built on top of **Git**, a version control system that tracks changes to files over time. Think of it as "Track Changes" for code --- except it works across entire projects and lets multiple people contribute without overwriting each other's work.
+
+This tutorial walks you through creating a GitHub account, installing Git on your computer, and connecting everything to RStudio.
+
+---
+
+# Step 1: Create a GitHub Account
+
+1. Go to <https://github.com>.
+2. Click **"Sign up"** in the upper-right corner.
+3. Enter your information:
+    - **Email:** Use your UNM email or a personal email you check regularly.
+    - **Password:** Choose a strong password.
+    - **Username:** Pick something professional and easy to remember (e.g., `jsmith-unm` or your name). This will be visible publicly.
+4. Complete the CAPTCHA verification.
+5. Choose the **Free** plan (this is all you need).
+6. Check your email for a verification link and click it to confirm your account.
+
+### Recommended: Apply for the Student Developer Pack
+
+GitHub offers free access to premium tools for students:
+
+1. Go to <https://education.github.com/pack>.
+2. Click **"Get your pack"**.
+3. Verify your student status with your `.unm.edu` email address.
+4. Benefits include unlimited private repositories, GitHub Copilot access, and more.
+
+---
+
+# Step 2: Install Git
+
+Git is the version control software that runs on your computer. GitHub is the website that hosts your repositories online. You need both.
+
+## Windows
+
+1. Go to <https://git-scm.com/download/win>.
+2. The download should start automatically. If not, click the link for the latest version.
+3. Run the downloaded `.exe` installer.
+4. **Important settings during installation:**
+    - **Adjusting your PATH:** Select **"Git from the command line and also from 3rd-party software"** (the recommended option).
+    - **Default editor:** You can leave the default (Vim) or change it to Notepad if you prefer.
+    - Accept all other defaults by clicking **Next** through each screen.
+5. Click **Finish** when done.
+
+## Mac
+
+Git may already be installed on your Mac. To check, open **Terminal** (search for it in Spotlight) and type:
+
+```
+git --version
+```
+
+- If you see a version number (e.g., `git version 2.39.0`), you are all set.
+- If you get a pop-up asking to install **Xcode Command Line Tools**, click **Install**. This will install Git along with other development tools.
+
+If neither of those works:
+
+1. Go to <https://git-scm.com/download/mac>.
+2. Download and run the installer.
+
+---
+
+# Step 3: Configure Git
+
+After installing Git, you need to tell it your name and email. These are attached to every change you make so collaborators know who did what.
+
+Open a terminal (Command Prompt or PowerShell on Windows, Terminal on Mac) and run these two commands, replacing the placeholder text with your information:
+
+```
+git config --global user.name "Your Name"
+git config --global user.email "your_email@example.com"
+```
+
+Use the **same email** you used to create your GitHub account.
+
+You can verify your settings with:
+
+```
+git config --global --list
+```
+
+---
+
+# Step 4: Connect RStudio to Git and GitHub
+
+RStudio has built-in Git support, so you can push and pull code without leaving the application.
+
+## Verify RStudio detects Git
+
+1. Open **RStudio**.
+2. Go to **Tools > Global Options > Git/SVN**.
+3. The **Git executable** field should show the path to Git:
+    - **Windows:** Something like `C:/Program Files/Git/bin/git.exe`
+    - **Mac:** `/usr/bin/git` or `/usr/local/bin/git`
+4. If the field is blank, click **Browse** and navigate to the Git executable.
+5. Make sure **"Enable version control interface for RStudio projects"** is checked.
+6. Click **OK**.
+
+## Set up a Personal Access Token (PAT)
+
+GitHub no longer accepts passwords for command-line operations. Instead, you use a **Personal Access Token**.
+
+1. In the RStudio **Console**, install the `usethis` package if you haven't already:
+
+```r
+install.packages("usethis")
+```
+
+2. Then run:
+
+```r
+usethis::create_github_token()
+```
+
+3. This opens a GitHub page in your browser. You may need to log in.
+4. On the token creation page:
+    - **Note:** Give it a name like "RStudio on my laptop".
+    - **Expiration:** Set to 90 days or "No expiration" (your choice).
+    - **Scopes:** The defaults selected by `usethis` are fine (repo, workflow, user).
+5. Click **"Generate token"** at the bottom.
+6. **Copy the token immediately** (it starts with `ghp_`). You will not be able to see it again.
+
+7. Back in RStudio, install the `gitcreds` package and store your token:
+
+```r
+install.packages("gitcreds")
+gitcreds::gitcreds_set()
+```
+
+8. When prompted, paste your token and press Enter.
+
+To verify it worked:
+
+```r
+gitcreds::gitcreds_get()
+```
+
+You should see your GitHub username and a masked token.
+
+---
+
+# Step 5: Test the Connection
+
+Let's verify everything works by cloning the course repository.
+
+## Option A: Clone from RStudio
+
+1. In RStudio, go to **File > New Project > Version Control > Git**.
+2. In the **Repository URL** field, paste:
+
+```
+https://github.com/lorenc5/POLS_581.git
+```
+
+3. Choose a directory on your computer where you want the project saved (e.g., your Documents folder).
+4. Click **Create Project**.
+5. RStudio will download the course files and open the project. You should see the course files in the **Files** pane (bottom-right).
+
+## Option B: Clone from the command line
+
+Open a terminal and run:
+
+```
+cd ~/Documents
+git clone https://github.com/lorenc5/POLS_581.git
+```
+
+Then open the resulting `POLS_581` folder as an RStudio project.
+
+---
+
+# Key Git Concepts
+
+Here is a quick reference for Git terminology you will encounter in this course:
+
+| Term | Meaning |
+|------|---------|
+| **Repository (repo)** | A project folder tracked by Git |
+| **Clone** | Download a copy of a remote repository to your computer |
+| **Commit** | Save a snapshot of your changes with a description |
+| **Push** | Upload your commits to GitHub |
+| **Pull** | Download the latest changes from GitHub to your computer |
+| **Branch** | A parallel version of the project (we will mostly use `main`) |
+| **Fork** | Your own copy of someone else's repository on GitHub |
+
+A typical workflow looks like this:
+
+1. **Pull** the latest changes.
+2. Make edits to your files.
+3. **Commit** your changes with a message describing what you did.
+4. **Push** your commits to GitHub.
+
+---
+
+# Troubleshooting
+
+## "fatal: not a git repository"
+
+You are running a Git command outside of a Git project. Make sure you are in the correct folder, or clone/create a repository first.
+
+## Authentication fails when pushing
+
+- Make sure your Personal Access Token is stored correctly. Re-run `gitcreds::gitcreds_set()` in RStudio.
+- Make sure the token has not expired.
+
+## RStudio does not show the Git tab
+
+- Go to **Tools > Global Options > Git/SVN** and confirm the Git executable path is set.
+- Make sure your RStudio project is inside a Git repository (a folder with a `.git` subfolder).
+
+## "Permission denied" or "403 Forbidden"
+
+- You may be trying to push to a repository you do not have write access to. Fork the repository first, then push to your fork.
+
+## Still stuck?
+
+Bring your laptop to office hours and we will get it sorted out.
+
+---
+
+# Summary
+
+| Step | Action |
+|------|--------|
+| 1 | Create a GitHub account at <https://github.com> |
+| 2 | Install Git from <https://git-scm.com> |
+| 3 | Configure Git with your name and email |
+| 4 | Connect RStudio to GitHub with a Personal Access Token |
+| 5 | Test by cloning the course repo |
