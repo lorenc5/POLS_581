@@ -1,0 +1,340 @@
+---
+title: "Getting Started with Claude Code"
+subtitle: "POLS 581 — Fall 2026"
+author: "Loren Collingwood"
+date: "August 2026"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    toc_depth: 2
+    theme: flatly
+    highlight: tango
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+```
+
+# Overview
+
+In this course we use **Claude Code** as an AI-powered coding assistant in the terminal. Claude Code is a command-line tool made by Anthropic that can read your project files, write and edit code, run shell commands, and help you debug — all through natural language conversation.
+
+Think of it as having a knowledgeable research assistant sitting next to you in the terminal. You describe what you want in plain English, and it reads your code, proposes changes, and executes commands on your behalf (with your permission).
+
+This tutorial walks you through installing Claude Code, authenticating your account, and using it for common tasks in this course.
+
+---
+
+# Step 1: Check System Requirements
+
+Claude Code runs on macOS, Linux, and Windows. All AI processing happens on Anthropic's servers, so you do not need a powerful computer or a GPU.
+
+| Requirement | Details |
+|---|---|
+| **macOS** | Version 13.0 (Ventura) or later |
+| **Windows** | Windows 10 (version 1809+) or later |
+| **Linux** | Ubuntu 20.04+, Debian 10+, or similar |
+| **RAM** | 4 GB minimum |
+| **Network** | Internet connection required |
+
+**Windows users:** Claude Code now runs natively on Windows through PowerShell or CMD. You do not need WSL, though WSL works fine too. Installing [Git for Windows](https://git-scm.com/download/win) is recommended (you should already have this from the GitHub tutorial).
+
+---
+
+# Step 2: Create an Anthropic Account
+
+You need a paid Anthropic account to use Claude Code. The free tier does **not** include Claude Code access.
+
+1. Go to <https://claude.ai>.
+2. Click **"Sign up"** and create an account using your email.
+3. Subscribe to the **Pro plan** ($20/month). This gives you access to Claude Code along with the Claude web interface.
+
+The Pro plan is sufficient for coursework. If you find yourself hitting usage limits frequently, higher-tier plans are available but not required.
+
+---
+
+# Step 3: Install Claude Code
+
+Anthropic provides a one-line installer that works on macOS, Linux, and Windows. No additional dependencies (like Node.js) are needed.
+
+## Mac and Linux
+
+Open **Terminal** and run:
+
+```
+curl -fsSL https://claude.ai/install.sh | bash
+```
+
+After installation completes, close and reopen your terminal (or run `source ~/.bashrc` / `source ~/.zshrc`) so the `claude` command is available.
+
+## Windows
+
+Open **PowerShell** and run:
+
+```
+irm https://claude.ai/install.ps1 | iex
+```
+
+Alternatively, if you use the Windows Command Prompt (CMD):
+
+```
+curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd
+```
+
+After installation, close and reopen your terminal.
+
+## Alternative: Install via Homebrew (Mac)
+
+If you use Homebrew, you can install with:
+
+```
+brew install --cask claude-code
+```
+
+Note that Homebrew does not auto-update Claude Code. You will need to run `brew upgrade claude-code` periodically.
+
+## Verify Installation
+
+In your terminal, run:
+
+```
+claude --version
+```
+
+You should see a version number (e.g., `2.1.211 (Claude Code)`). If you get a "command not found" error, close and reopen your terminal and try again.
+
+---
+
+# Step 4: Authenticate
+
+The first time you run Claude Code, you need to log in to your Anthropic account.
+
+1. In your terminal, type:
+
+```
+claude
+```
+
+2. Claude Code will open your default web browser and ask you to log in to your Anthropic account.
+3. After logging in, the browser will confirm that authentication succeeded. You can close the browser tab and return to your terminal.
+4. You should now see the Claude Code interactive prompt, ready for input.
+
+Your login session is stored locally, so you will not need to authenticate every time.
+
+### Verify Authentication
+
+You can check your account status and usage with the `/usage` command inside a Claude Code session.
+
+---
+
+# Step 5: Basic Usage
+
+## Starting a Session
+
+To use Claude Code, navigate to your project directory in the terminal and launch it:
+
+```
+cd ~/Documents/POLS_581
+claude
+```
+
+Claude Code automatically reads the files in your current directory, so it understands your project context. Always start Claude Code from inside the project folder you want to work on.
+
+## Asking Questions
+
+Once inside a session, type your request in plain English. For example:
+
+```
+> Read my analysis.R file and explain what the regression model is doing.
+```
+
+```
+> Fix the error in my code that says "object not found".
+```
+
+```
+> Create a bar chart of the variable party_id from the dataset in data/survey.csv.
+```
+
+Claude Code will read the relevant files, propose changes, and ask for your permission before modifying anything.
+
+## Accepting or Rejecting Changes
+
+When Claude Code wants to edit a file or run a command, it will show you exactly what it plans to do and ask for approval. You can:
+
+- Press **Enter** or type **y** to accept.
+- Type **n** to reject.
+- Provide feedback to ask for a different approach.
+
+This means Claude Code will never silently change your files — you always have the final say.
+
+---
+
+# Step 6: Useful Commands
+
+## Slash Commands
+
+Inside a Claude Code session, you can use these commands:
+
+| Command | What It Does |
+|---|---|
+| `/help` | List all available commands |
+| `/clear` | Reset the conversation (start fresh) |
+| `/undo` | Revert the most recent file change |
+| `/compact` | Compress conversation history (useful for long sessions) |
+| `/usage` | Show your current plan usage |
+| `/exit` or `/quit` | End the session |
+
+## Keyboard Shortcuts
+
+| Shortcut | Action |
+|---|---|
+| `Ctrl+C` | Cancel the current task |
+| `Ctrl+D` | Exit the session |
+
+## Non-Interactive Mode
+
+You can also use Claude Code for one-off questions without entering an interactive session. Use the `-p` (print) flag:
+
+```
+claude -p "What packages does my analysis.R script load?"
+```
+
+This prints the answer to the terminal and exits immediately. This is useful for quick questions.
+
+---
+
+# Step 7: Common Workflows for This Course
+
+Here are some practical ways you will use Claude Code in POLS 581.
+
+## Debugging R Code
+
+When your R script throws an error, ask Claude Code to diagnose it:
+
+```
+> I'm getting this error when I run analysis.R:
+> "Error in lm(y ~ x, data = df) : object 'y' not found"
+> Can you figure out what's wrong?
+```
+
+## Writing Code from a Description
+
+Describe what you want in plain English:
+
+```
+> Using the dataset in data/voters.csv, run a logistic regression
+> where the dependent variable is turnout and the independent
+> variables are age, income, and education. Save the summary
+> to a text file called results.txt.
+```
+
+## Explaining Code
+
+If you encounter code you do not understand (your own or someone else's):
+
+```
+> Explain what the mutate() and group_by() functions are doing in
+> lines 15-22 of cleaning.R.
+```
+
+## Getting Help with Git
+
+Claude Code can run Git commands for you:
+
+```
+> Show me what files I've changed since my last commit.
+```
+
+```
+> Commit my changes with a message about adding the regression analysis.
+```
+
+## Working with Data
+
+```
+> Read the first few rows of data/survey.csv and describe the variables.
+```
+
+```
+> Create a summary statistics table for all numeric variables in the dataset.
+```
+
+---
+
+# Step 8: Best Practices
+
+1. **Always start Claude Code from your project folder.** It reads the files in your current directory. If you start it from the wrong folder, it will not have context about your project.
+
+2. **Be specific in your requests.** Instead of "fix my code," say "fix the error on line 12 of analysis.R where the variable name is misspelled."
+
+3. **Review changes before accepting.** Claude Code shows you every change it wants to make. Read the proposed edits before pressing Enter.
+
+4. **Use `/undo` if something goes wrong.** If you accept a change and realize it was not what you wanted, type `/undo` to revert it.
+
+5. **Do not paste sensitive information.** Avoid pasting passwords, API keys, or personal data into Claude Code. Your prompts are processed on Anthropic's servers.
+
+6. **Save your work with Git.** Commit your code to GitHub regularly. If Claude Code makes changes you do not like, you can always revert to a previous commit.
+
+---
+
+# Updating Claude Code
+
+Claude Code auto-updates in the background when installed via the native installer. You can also manually update:
+
+```
+claude update
+```
+
+If you installed via Homebrew:
+
+```
+brew upgrade claude-code
+```
+
+---
+
+# Troubleshooting
+
+## "command not found: claude"
+
+- Close and reopen your terminal after installation.
+- On Mac/Linux, try running `source ~/.bashrc` or `source ~/.zshrc`.
+- Verify installation with `which claude`.
+
+## Authentication fails or browser does not open
+
+- Make sure you have a paid Anthropic account (Pro plan or higher).
+- Try running `claude /logout` and then `claude` again to re-authenticate.
+- Check that your default browser is set correctly in your system settings.
+
+## Claude Code is slow or unresponsive
+
+- Check your internet connection. Claude Code requires a network connection to work.
+- Try `/compact` to compress a long conversation history.
+- Exit and start a new session if the conversation has become very long.
+
+## "Permission denied" errors
+
+- On Mac/Linux, do **not** install with `sudo`. If you did, uninstall and reinstall without `sudo`.
+- Make sure you have write permission to the files in your project folder.
+
+## Still stuck?
+
+Bring your laptop to office hours and we will get it sorted out.
+
+---
+
+# Summary
+
+| Step | Action |
+|---|---|
+| 1 | Verify your system meets the requirements |
+| 2 | Create an Anthropic account and subscribe to the Pro plan at <https://claude.ai> |
+| 3 | Install Claude Code with the one-line installer |
+| 4 | Authenticate by running `claude` and logging in via your browser |
+| 5 | Navigate to your project folder and start a session with `claude` |
+| 6 | Learn the slash commands and keyboard shortcuts |
+| 7 | Use Claude Code to debug, write, and explain code for coursework |
+| 8 | Follow best practices: be specific, review changes, commit with Git |
